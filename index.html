@@ -1,246 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Fuelix | Power every mile</title>
-<meta name="claude:search" content="Landing page for Fuelix, a car company launching engine oils, automotive batteries, auto parts and renewable energy. Dark night-road hero with animated light trails and live gauges, floating glass navigation, dual scrolling ticker, spotlight product cards and a large footer with email sign-up.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUELIX | Engine oils and lubricants</title>
+<meta name="description" content="FUELIX engine oils, gear oils, hydraulic fluids and greases for cars, bikes, trucks and machinery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Saira:ital,wght@0,600..900;1,900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050a14;--bg2:#0a1630;--card:#0d1c3a;--line:#1d3058;--text:#f7f9fd;--mute:#97a6c4;--o1:#c9972b;--o2:#f3d27a;--cy:#ffffff;--a1:#f3d27a;--a2:#ffffff;--a3:#7ea1ee;--a4:#c9972b;--grad:linear-gradient(110deg,#c9972b,#f7e0a0);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="light"]{--bg:#ffffff;--bg2:#eef2fa;--card:#ffffff;--line:#d5deef;--text:#0a1a3a;--mute:#4f5f80;--o1:#a8801a;--o2:#b8892a;--cy:#0a1a3a;--a1:#b8860b;--a2:#0a1a3a;--a3:#2d5bc4;--a4:#8a6410;--grad:linear-gradient(110deg,#8a6410,#c9972b)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#ffffff;--bg2:#eef2fa;--card:#ffffff;--line:#d5deef;--text:#0a1a3a;--mute:#4f5f80;--o1:#a8801a;--o2:#b8892a;--cy:#0a1a3a;--a1:#b8860b;--a2:#0a1a3a;--a3:#2d5bc4;--a4:#8a6410;--grad:linear-gradient(110deg,#8a6410,#c9972b)}}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 Sora,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;margin:0;line-height:.92;text-transform:uppercase}
+:root{--navy:#0a1d4a;--deep:#050d26;--black:#000;--gold:#e0ac2f;--lite:#ffe29a;--white:#fff;--pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--deep);color:var(--white);line-height:1.65;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--o2);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border:0;border-radius:99px;background:var(--grad);color:#050a14;font:600 15px Sora,sans-serif;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 8px 30px -8px var(--o1)}
-.btn:hover{transform:translateY(-3px);box-shadow:0 14px 36px -8px var(--o1)}
-.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff44;box-shadow:none}
-.btn.ghost:hover{background:#ffffff14}
-/* NAV */
-.nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:50;width:min(1060px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 22px;border-radius:99px;background:#060d1ccc;border:1px solid #d4af3733;backdrop-filter:blur(18px) saturate(1.4);color:#eef2f6;transition:top .3s,background .3s}
-.nav.scrolled{background:#060d1cf2}
-.logo{font:800 30px "Barlow Condensed",sans-serif;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
-.logo svg{width:22px;height:22px}
-.links{display:flex;gap:4px;position:relative}
-.links a{padding:9px 18px;border-radius:99px;font-size:14px;color:#b4bec9;transition:color .2s,background .2s}
-.links a:hover,.links a.on{color:#fff;background:#ffffff14}
-.nav .right{display:flex;gap:8px;align-items:center}
-.nav .btn{padding:11px 22px;font-size:14px}
-.ic{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff26;background:none;color:#fff;cursor:pointer;font-size:16px;display:grid;place-items:center}
-#burger{display:none}
-/* HERO (always dark) */
-.hero{position:relative;min-height:100svh;background:radial-gradient(ellipse at 50% 100%,#12306b 0,#050a14 62%);color:#eef2f6;display:grid;align-items:center;padding:150px 6vw 120px;overflow:hidden;isolation:isolate}
-#road{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg));z-index:-1}
-.hero-in{max-width:1200px;margin:auto;width:100%;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-.badge{display:inline-flex;gap:10px;align-items:center;padding:7px 16px;border-radius:99px;border:1px solid #ffffff26;background:#ffffff0d;font-size:13px;color:#d6dde5;margin-bottom:26px}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--o2);box-shadow:0 0 0 0 var(--o2);animation:ping 1.8s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px #ffb02000}}
-.hero h1{font-size:clamp(70px,12.5vw,190px);letter-spacing:-.005em}
-.hero h1 .ln{display:block;overflow:hidden}
-.hero h1 .ln span{display:block;transform:translateY(110%);animation:up 1s cubic-bezier(.2,.9,.2,1) forwards}
-.hero h1 .ln:nth-child(2) span{animation-delay:.12s;background:linear-gradient(110deg,#d4a634,#f9e5a8);-webkit-background-clip:text;background-clip:text;color:transparent}
-@keyframes up{to{transform:none}}
-.hero p.lead{max-width:44ch;color:#b4bec9;font-size:18px;margin:28px 0 34px;opacity:0;animation:fade .9s .6s forwards}
-.cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade .9s .75s forwards}
-@keyframes fade{to{opacity:1}}
-.panel{background:#08122ab8;border:1px solid #ffffff1f;border-radius:22px;padding:24px;backdrop-filter:blur(14px);opacity:0;animation:fade 1s .9s forwards;box-shadow:0 30px 80px -30px #000}
-.panel h3{font-size:19px;letter-spacing:.14em;color:#8d99a6;margin-bottom:20px;display:flex;justify-content:space-between}
-.panel h3 em{font-style:normal;color:var(--o2)}
-.gm{margin-bottom:20px}.gm:last-child{margin:0}
-.gm div{display:flex;justify-content:space-between;font-size:13px;color:#b4bec9;margin-bottom:8px}
-.gm b{color:#fff;font-variant-numeric:tabular-nums}
-.bar{height:7px;border-radius:9px;background:#ffffff14;overflow:hidden}
-.bar span{display:block;height:100%;width:50%;border-radius:9px;transition:width 1.4s cubic-bezier(.3,.8,.3,1)}
-.scroll{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:26px;height:42px;border:2px solid #ffffff55;border-radius:16px}
-.scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:#fff;animation:wheel 1.6s infinite}
-@keyframes wheel{70%{transform:translateY(14px);opacity:0}}
-/* TICKER */
-.ticker{overflow:hidden;padding:26px 0;background:var(--bg);transform:rotate(-1.4deg);margin:-30px -2vw 30px;border-block:1px solid var(--line);position:relative;z-index:3}
-.row{display:flex;width:max-content;gap:40px;white-space:nowrap;font:800 clamp(40px,6vw,76px)/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;align-items:center}
-.row+.row{margin-top:6px}
-.row .o{color:transparent;-webkit-text-stroke:1.5px var(--mute)}
-.row .f{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.row svg{width:34px;height:34px;flex:none;color:var(--o2)}
-/* SECTIONS */
-section{padding:12vh 6vw}
-.wrap{max-width:1200px;margin:auto}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:54px}
-.head h2{font-size:clamp(50px,8vw,112px);max-width:11ch}
-.head p{max-width:38ch;color:var(--mute);margin:0}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.card{--mx:50%;--my:50%;grid-column:span 6;position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:36px;min-height:330px;display:flex;flex-direction:column;overflow:hidden;transition:transform .3s,border-color .3s}
-.card:nth-child(1),.card:nth-child(4){grid-column:span 7}.card:nth-child(2),.card:nth-child(3){grid-column:span 5}
-.card:nth-child(3){grid-column:span 5}.card:nth-child(4){grid-column:span 7}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 28%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
-.card:hover{border-color:var(--c);transform:translateY(-4px)}
-.card:hover::before{opacity:1}
-.card>*{position:relative}
-.card svg{width:64px;height:64px;stroke:var(--c);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
-.card h3{font-size:48px;margin:44px 0 10px}
-.card p{margin:0 0 20px;color:var(--mute);max-width:36ch}
-.tag{align-self:flex-start;display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;padding:6px 14px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
-.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:bl 1.4s infinite}
-@keyframes bl{50%{opacity:.2}}
-.why{background:var(--bg2)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:48px}
-.cols h3{font-size:38px;padding-top:18px;border-top:3px solid var(--o1);margin-bottom:12px}
-.cols p{margin:0;color:var(--mute);max-width:34ch}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
-/* FOOTER */
-footer{position:relative;background:#040812;color:#eef2f6;overflow:hidden;padding:12vh 6vw 0}
-footer::before{content:"";position:absolute;left:50%;top:-240px;width:900px;height:480px;transform:translateX(-50%);background:radial-gradient(closest-side,#d4af3740,transparent);pointer-events:none}
-.fcta{position:relative;max-width:1200px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;padding-bottom:70px;border-bottom:1px solid #ffffff1c}
-.fcta h2{font-size:clamp(56px,9vw,132px)}
-.fcta p{color:#9aa6b3;margin:0 0 20px}
-form{display:flex;gap:8px;padding:6px;border:1px solid #ffffff2e;border-radius:99px;background:#ffffff0a}
-form input{flex:1;min-width:0;background:none;border:0;color:#fff;padding:0 18px;font:400 15px Sora,sans-serif}
-form input:focus{outline:none}
-form:focus-within{border-color:var(--o2)}
-#msg{margin-top:12px;min-height:1.6em;font-size:14px;color:var(--o2)}
-.fcols{position:relative;max-width:1200px;margin:auto;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;padding:60px 0}
-.fcols h4{margin:0 0 16px;font:600 13px Sora,sans-serif;color:#7d8996;letter-spacing:.08em;text-transform:uppercase}
-.fcols a{display:block;padding:5px 0;color:#d4dbe3;transition:color .2s,transform .2s}
-.fcols a:hover{color:var(--o2);transform:translateX(4px)}
-.fcols p{color:#9aa6b3;max-width:30ch;margin:14px 0 0;font-size:15px}
-.big{font:800 clamp(110px,27vw,420px)/.75 "Barlow Condensed",sans-serif;text-transform:uppercase;text-align:center;color:transparent;-webkit-text-stroke:1.5px #ffffff2a;background:linear-gradient(180deg,#d4af3777,transparent 70%);-webkit-background-clip:text;background-clip:text;margin:0 -2vw;user-select:none;letter-spacing:.01em}
-.legal{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px 0 calc(26px + env(safe-area-inset-bottom,0px));font-size:14px;color:#7d8996;max-width:1200px;margin:auto;border-top:1px solid #ffffff1c}
-.legal button{background:none;border:0;color:#d4dbe3;cursor:pointer;font:inherit}
-@media (max-width:900px){
- .hero-in,.fcta{grid-template-columns:1fr}.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}
- .card,.card:nth-child(n){grid-column:span 12}
- #burger{display:grid}.nav .btn{display:none}
- .links{position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;background:#060d1cf7;border:1px solid #d4af3733;border-radius:24px;padding:10px;display:none}
- .links.open{display:flex}.links a{padding:14px 18px;font-size:16px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .ln span,.hero p.lead,.cta,.panel{transform:none;opacity:1}.rv{opacity:1;transform:none}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3,.logo,#big,.row b,.btn,.marq{font-family:Saira,"Arial Narrow",sans-serif;line-height:1.1}
+h2{font-size:clamp(2.1rem,5vw,4rem);font-weight:800;margin-bottom:16px}
+h3{font-size:1.4rem;font-weight:700}
+p{max-width:60ch}
+section{position:relative;isolation:isolate;padding:clamp(80px,11vw,150px) var(--pad);scroll-margin-top:60px;overflow:clip}
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--lite));transform-origin:0 50%;transform:scaleX(0);z-index:20}
+
+header{position:fixed;inset:0 0 auto;z-index:10;height:76px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;background:transparent;transition:background .4s,backdrop-filter .4s}
+header.scrolled{background:rgba(0,0,0,.48);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{font-size:1.8rem;font-weight:900;font-style:italic;text-shadow:0 2px 12px #000a}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:34px;font-weight:700;text-shadow:0 2px 10px #000}
+nav a{background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .3s,color .3s;padding-bottom:4px}
+nav a:hover{background-size:100% 2px;color:var(--lite)}
+#menu{display:none;background:#0006;border:1px solid var(--gold);color:var(--gold);padding:8px 14px;font:inherit}
+
+.hero{height:100svh;min-height:520px;padding:0;background:radial-gradient(circle at 70% 30%,#17377f,var(--deep) 55%,var(--black))}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000c);z-index:-1}
+.hero-text{position:absolute;left:var(--pad);bottom:34px;max-width:min(420px,80vw);border-left:4px solid var(--gold);padding-left:18px}
+.hero h1{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800;margin-bottom:6px}
+.hero p{font-size:.95rem;margin-bottom:14px}
+.btn{display:inline-block;padding:13px 28px;background:linear-gradient(110deg,var(--gold),var(--lite),var(--gold)) 0/200%;color:var(--black);font-weight:800;font-size:1rem;border:0;cursor:pointer;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background-position .5s}
+.btn:hover{background-position:100%}
+
+.marq{background:linear-gradient(90deg,var(--gold),var(--lite),var(--gold));color:var(--navy);font-weight:900;font-style:italic;font-size:clamp(1.4rem,3vw,2.4rem);white-space:nowrap;overflow:hidden;padding:14px 0}
+.marq div{display:inline-block;will-change:transform}
+
+section.who{min-height:100svh;scroll-margin-top:0;padding-top:100px;padding-bottom:60px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center;background:radial-gradient(ellipse at 90% 0,#1b46a8 0,transparent 55%),radial-gradient(ellipse at 0 100%,#6b4a08 0,transparent 45%),var(--deep)}
+.who::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,13,38,.92),rgba(5,13,38,.72) 55%,rgba(5,13,38,.45)),url("section-2-bg.jpeg") center/cover no-repeat}
+.who h2{font-size:clamp(2.8rem,6vw,5.2rem);padding-bottom:18px;margin-bottom:28px;background:linear-gradient(90deg,var(--gold),var(--lite)) 0 100%/120px 6px no-repeat}
+.who p{margin-bottom:18px;color:#dbe3f7}
+.who .lead{font-size:1.35rem;font-weight:700;color:var(--lite)}
+.who .btn{margin-top:14px}
+.who-pic{position:relative;padding:0 24px 24px 0}
+.who-pic::before{content:"";position:absolute;inset:24px 0 0 24px;border:3px solid var(--gold)}
+.who-pic div{position:relative;aspect-ratio:4/5;max-height:72svh;width:100%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#1d4bb5,var(--navy) 55%,var(--black))}
+.who-pic span{font-weight:700;color:var(--lite);text-align:center;padding:20px}
+.who-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.js .who-text,.js .who-pic{opacity:0;transition:transform 1.3s cubic-bezier(.45,0,.15,1),opacity 1s ease}
+.js .who-text{transform:translateX(-100vw)}
+.js .who-pic{transform:translateX(100vw)}
+.js .who.in .who-text,.js .who.in .who-pic{opacity:1;transform:none}
+
+section.div3{padding-top:110px;padding-bottom:56px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 85% 15%,#1f4fbd 0,transparent 55%),linear-gradient(160deg,var(--navy),var(--deep))}
+.div3::before{content:"";position:absolute;z-index:-1;width:760px;height:760px;right:-300px;top:-260px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 46px,#e0ac2f26 46px 48px)}
+.div3 h2{font-size:clamp(2.2rem,min(5vw,8.4vh),4.6rem);max-width:20ch;margin-bottom:clamp(40px,7vh,96px)}
+.div3 h2 span{color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,7vw,120px)}
+.cards article{border-top:2px solid #e0ac2f66;padding-top:28px}
+.cards h3{font-size:clamp(1.35rem,2vw,1.8rem);margin-bottom:22px}
+.cards p{color:#dbe3f7;font-size:1.05rem}
+.js .card{opacity:0;transform:translateY(70px);transition:opacity .9s ease,transform 1s var(--ease);transition-delay:var(--d,0s)}
+.js .cards .card:nth-child(1){--d:.15s}
+.js .cards .card:nth-child(2){--d:.3s}
+.js .cards .card:nth-child(3){--d:.45s}
+.js .card.in{opacity:1;transform:none}
+
+.ticker{overflow:hidden;background:var(--navy);border-top:2px solid var(--gold);padding:8px 0}
+.track{display:flex;width:max-content;animation:run 40s linear infinite}
+.track div{display:flex;align-items:center;gap:26px;padding-right:26px}
+.track span{font-family:Saira,"Arial Narrow",sans-serif;font-weight:900;font-size:clamp(1.2rem,2vw,1.7rem);line-height:1.2;padding:0 4px}
+.track i{width:8px;height:8px;rotate:45deg;background:var(--gold);flex:none}
+.track .f1{color:var(--gold);font-style:italic}
+.track .f2{color:transparent;-webkit-text-stroke:1px var(--white)}
+.track .f3{background:var(--gold);color:var(--black);padding:0 14px;transform:skewX(-10deg)}
+.track .f4{color:var(--white);letter-spacing:.18em}
+.track .f5{font-style:italic;background:linear-gradient(var(--white) 20%,var(--lite) 45%,var(--gold) 60%,#8a6411);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes run{to{transform:translateX(-50%)}}
+footer{background:var(--black);padding:72px var(--pad) 28px;border-top:4px solid var(--gold);overflow:hidden}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.foot h4{color:var(--gold);margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a:hover{color:var(--gold)}
+.copy{max-width:none;margin-top:40px;padding-top:20px;border-top:1px solid #ffffff2e;font-size:.9rem}
+
+/* scroll animations: one style per section */
+.js [data-a]{opacity:0;transition:opacity .9s var(--ease),transform .9s var(--ease),-webkit-mask-size 1.1s var(--ease),mask-size 1.1s var(--ease),filter .9s;transition-delay:var(--d,0s)}
+.js [data-a=flip]{transform:rotateY(-55deg) translateY(60px)}
+.js [data-a=zoom]{transform:scale(.6) rotate(-25deg)}
+.js [data-a=wipe]{opacity:1;-webkit-mask:linear-gradient(#000,#000) 0 0/0 100% no-repeat;mask:linear-gradient(#000,#000) 0 0/0 100% no-repeat}
+.js [data-a=wipe].in{-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.js [data-a=pop]{transform:translateY(80px) skewY(6deg)}
+.js [data-a=left]{transform:translateX(-90px);filter:blur(10px)}
+.js [data-a=right]{transform:translateX(90px);filter:blur(10px)}
+.js [data-a].in{opacity:1;transform:none;filter:none}
+
+@media(max-width:900px){
+  #menu{display:block}
+  nav{display:none;position:absolute;top:76px;left:0;right:0;background:#000e;flex-direction:column;gap:18px;padding:24px var(--pad)}
+  nav.open{display:flex}
+  .foot{grid-template-columns:1fr 1fr}
+  .split,.who,.cards{grid-template-columns:1fr}
+}
+@media(max-width:600px){.foot{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .track{animation:none}
+  html{scroll-behavior:auto}
+  .js [data-a]{opacity:1;transform:none;-webkit-mask:none;mask:none;filter:none;transition:none}
+  .js .who-text,.js .who-pic,.js .card{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
-<header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="Fuelix home"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9972b"/><stop offset="1" stop-color="#f7e0a0"/></linearGradient></defs></svg>Fuelix</a>
-  <nav class="links" id="links" aria-label="Main"><a href="#products">Products</a><a href="#why">Why Fuelix</a><a href="#notify">Launch news</a></nav>
-  <div class="right"><button class="ic" id="theme" aria-label="Switch light or dark theme">◐</button><a class="btn" href="#notify">Get early access</a><button class="ic" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
+
+<div class="bar" id="bar"></div>
+<header>
+  <a class="logo" href="#home">FUEL<span>IX</span></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#who">Who we are</a>
+    <a href="#divisions">Our divisions</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<main id="top">
-<div class="hero">
-  <canvas id="road" aria-hidden="true"></canvas>
-  <div class="hero-in">
-    <div>
-      <div class="badge"><i></i>Launching soon</div>
-      <h1><span class="ln"><span>Power</span></span><span class="ln"><span>every mile</span></span></h1>
-      <p class="lead">Fuelix brings engine oils, batteries, auto parts and renewable energy together under one name for the cars of today and tomorrow.</p>
-      <div class="cta"><a class="btn" href="#notify">Get early access</a><a class="btn ghost" href="#products">Explore the range</a></div>
-    </div>
-    <aside class="panel" aria-label="Product preview">
-      <h3>Fuelix systems <em>Preview</em></h3>
-      <div class="gm"><div>Oil flow<b data-n>0</b></div><div class="bar"><span style="background:linear-gradient(90deg,#c9972b,#f7e0a0)"></span></div></div>
-      <div class="gm"><div>Battery charge<b data-n>0</b></div><div class="bar"><span style="background:linear-gradient(90deg,#8fa8d8,#ffffff)"></span></div></div>
-      <div class="gm"><div>Parts readiness<b data-n>0</b></div><div class="bar"><span style="background:linear-gradient(90deg,#f7e0a0,#ffffff)"></span></div></div>
-      <div class="gm"><div>Solar input<b data-n>0</b></div><div class="bar"><span style="background:linear-gradient(90deg,#2d5bc4,#7ea1ee)"></span></div></div>
-    </aside>
-  </div>
-  <div class="scroll" aria-hidden="true"></div>
-</div>
-
-<div class="ticker" aria-hidden="true">
-  <div class="row" id="r1"></div><div class="row" id="r2"></div>
-</div>
-
-<section id="products">
-  <div class="wrap">
-    <div class="head rv"><h2>Four ranges. One road.</h2><p>Every range is in development. Join the list and we will tell you the moment it ships.</p></div>
-    <div class="grid rv">
-      <article class="card" style="--c:var(--a1)" tabindex="0"><svg viewBox="0 0 64 64"><path d="M32 6C32 6 14 28 14 40a18 18 0 0 0 36 0C50 28 32 6 32 6z"/><path d="M24 42a8 8 0 0 0 8 8"/></svg><h3>Engine oils</h3><p>Lubricants that keep engines cooler, cleaner and quieter.</p><span class="tag">Coming soon</span></article>
-      <article class="card" style="--c:var(--a2)" tabindex="0"><svg viewBox="0 0 64 64"><rect x="6" y="20" width="52" height="30" rx="3"/><path d="M16 20v-6h8v6M40 20v-6h8v6M18 35h10M43 30v10M38 35h10"/></svg><h3>Automotive batteries</h3><p>Reliable starting power for cold mornings and long days.</p><span class="tag">Coming soon</span></article>
-      <article class="card" style="--c:var(--a3)" tabindex="0"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="9"/><path d="M32 6l5 7h-10zM32 58l-5-7h10zM6 32l7-5v10zM58 32l-7 5V27zM14 14l8 3-3 8zM50 50l-8-3 3-8zM50 14l-3 8-8 3zM14 50l3-8 8-3z"/></svg><h3>Auto parts</h3><p>Filters, brakes and everyday components that fit and last.</p><span class="tag">Coming soon</span></article>
-      <article class="card" style="--c:var(--a4)" tabindex="0"><svg viewBox="0 0 64 64"><circle cx="32" cy="30" r="10"/><path d="M32 8v6M32 46v6M10 30h6M48 30h6M16 14l4 4M44 42l4 4M48 14l-4 4M16 46l4-4M20 58h24"/></svg><h3>Renewable energy</h3><p>Clean power products for the cars and homes of tomorrow.</p><span class="tag">Coming soon</span></article>
-    </div>
+<main>
+<section class="hero" id="home">
+  <!-- YOUR VIDEO: keep video-fuelix.mp4 in the same folder as this file, or change the path below -->
+  <video autoplay muted loop playsinline>
+    <source src="video-fuelix.mp4" type="video/mp4">
+  </video>
+  <div class="hero-text">
+    <h1>Keep every engine moving</h1>
+    <p>Lubricants for cars, bikes, trucks and machinery.</p>
+    <a class="btn" href="#who">Who we are</a>
   </div>
 </section>
 
-<section class="why" id="why"><div class="wrap">
-  <div class="head rv"><h2>Built for the drive.</h2></div>
-  <div class="cols rv">
-    <div><h3>Quality first</h3><p>Every Fuelix product is made to meet a clear standard and tested before it reaches you.</p></div>
-    <div><h3>One trusted name</h3><p>Oil, battery, parts and energy from a single company, so you stop hunting for brands.</p></div>
-    <div><h3>Ready for what is next</h3><p>Renewable energy sits beside traditional car care because roads are changing.</p></div>
+<div class="marq" aria-hidden="true"><div id="marq">ENGINE OIL / GEAR OIL / HYDRAULIC OIL / GREASE / ENGINE OIL / GEAR OIL / HYDRAULIC OIL / GREASE / ENGINE OIL / GEAR OIL / HYDRAULIC OIL / GREASE / ENGINE OIL / GEAR OIL / HYDRAULIC OIL / GREASE / </div></div>
+
+<section class="who" id="who">
+  <div class="who-text">
+    <h2>Who we are</h2>
+    <p class="lead">FUELIX is a lubricant brand for people who depend on their machines every day.</p>
+    <p>We supply engine oils, motorcycle oil, gear oil, hydraulic oil and grease for cars, bikes, trucks, farm equipment and industry.</p>
+    <p>Choosing oil should not be guesswork. Tell us what you run, and we will help you match the right grade to your engine or machine.</p>
+    <a class="btn" href="#contact">Talk to us</a>
   </div>
-</div></section>
+  <figure class="who-pic">
+    <!-- YOUR PICTURE: keep who.jpg in the same folder as this file, or change the name below -->
+    <div><span>Your picture here (who.jpg)</span><img src="section-2-bg.jpeg" alt="FUELIX at work" onerror="this.remove()"></div>
+  </figure>
+</section>
+
+<section class="div3" id="divisions">
+  <h2 class="card">Dependable engine protection <span>and energy for what comes next.</span></h2>
+  <div class="cards">
+    <article class="card">
+      <h3>FUELIX Oils:</h3>
+      <p>Engine oils, motorcycle oil, gear oil, hydraulic oil and grease. Choose the right grade for your vehicle or machine and keep its moving parts protected.</p>
+    </article>
+    <article class="card">
+      <h3>FUELIX Automotives:</h3>
+      <p>Support for the vehicles you rely on, from everyday cars and bikes to working fleets. Tell us what you drive and what you need.</p>
+    </article>
+    <article class="card">
+      <h3>FUELIX Renewables:</h3>
+      <p>Our step into cleaner energy. We are looking beyond conventional fuels to the ways homes, businesses and transport can be powered.</p>
+    </article>
+  </div>
+</section>
+
 </main>
 
-<footer id="notify">
-  <div class="fcta">
-    <h2>Be first on the road.</h2>
-    <div><p>Leave your email and we will send one message when the first Fuelix products launch.</p>
-      <form id="f"><input id="em" type="email" required placeholder="you@example.com" aria-label="Email address"><button class="btn" type="submit">Notify me</button></form><div id="msg" role="status"></div></div>
+<div class="ticker" aria-hidden="true">
+  <div class="track"><div><span class="f1">FUELIX</span><i></i><span class="f2">FUELIX</span><i></i><span class="f3">FUELIX</span><i></i><span class="f4">FUELIX</span><i></i><span class="f5">FUELIX</span><i></i><span class="f1">FUELIX</span><i></i><span class="f2">FUELIX</span><i></i><span class="f3">FUELIX</span><i></i><span class="f4">FUELIX</span><i></i><span class="f5">FUELIX</span><i></i><span class="f1">FUELIX</span><i></i><span class="f2">FUELIX</span><i></i><span class="f3">FUELIX</span><i></i><span class="f4">FUELIX</span><i></i><span class="f5">FUELIX</span><i></i></div><div><span class="f1">FUELIX</span><i></i><span class="f2">FUELIX</span><i></i><span class="f3">FUELIX</span><i></i><span class="f4">FUELIX</span><i></i><span class="f5">FUELIX</span><i></i><span class="f1">FUELIX</span><i></i><span class="f2">FUELIX</span><i></i><span class="f3">FUELIX</span><i></i><span class="f4">FUELIX</span><i></i><span class="f5">FUELIX</span><i></i><span class="f1">FUELIX</span><i></i><span class="f2">FUELIX</span><i></i><span class="f3">FUELIX</span><i></i><span class="f4">FUELIX</span><i></i><span class="f5">FUELIX</span><i></i></div></div>
+</div>
+
+<footer id="contact">
+  <div class="foot">
+    <div>
+      <a class="logo" href="#home">FUEL<span>IX</span></a>
+      <p>Engine oils, gear oils, hydraulic fluids and greases.</p>
+    </div>
+    <div><h4>Company</h4><ul>
+      <li><a href="#who">Who we are</a></li>
+      <li><a href="#divisions">Our divisions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></div>
+    <!-- Replace with your real contact details -->
+    <div><h4>Contact</h4><ul>
+      <li>Your address</li>
+      <li>Your phone number</li>
+      <li><a href="mailto:info@example.com">info@example.com</a></li>
+    </ul></div>
   </div>
-  <div class="fcols">
-    <div><a class="logo" href="#top">Fuelix</a><p>Engine oils, batteries, auto parts and renewable energy for every car.</p></div>
-    <div><h4>Products</h4><a href="#products">Engine oils</a><a href="#products">Automotive batteries</a><a href="#products">Auto parts</a><a href="#products">Renewable energy</a></div>
-    <div><h4>Company</h4><a href="#why">Why Fuelix</a><a href="#notify">Launch news</a><a href="#top">Back to top</a></div>
-    <div><h4>Follow</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">LinkedIn</a></div>
-  </div>
-  <div class="big" aria-hidden="true">Fuelix</div>
-  <div class="legal"><span>© 2026 Fuelix. All rights reserved.</span><button id="up">Back to top ↑</button></div>
+  <p class="copy">© <span id="year"></span> FUELIX. All rights reserved.</p>
 </footer>
 
 <script>
-(function(){
-  var R=document.documentElement,$=function(s){return document.querySelector(s)},reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  $('#theme').onclick=function(){var l=getComputedStyle(R).getPropertyValue('--bg').trim()==='#ffffff';R.setAttribute('data-theme',l?'dark':'light')};
-  var lk=$('#links'),bg=$('#burger');
-  bg.onclick=function(){var o=lk.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.textContent=o?'✕':'☰'};
-  lk.addEventListener('click',function(){lk.classList.remove('open');bg.textContent='☰'});
-  $('#up').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
-  $('#f').onsubmit=function(e){e.preventDefault();$('#msg').textContent='Thank you. We will email '+$('#em').value+' at launch.';e.target.reset()};
-  var nav=$('#nav'),secs=[].slice.call(document.querySelectorAll('.links a'));
-  function sc(){nav.classList.toggle('scrolled',scrollY>30);
-    secs.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(!s)return;var r=s.getBoundingClientRect();a.classList.toggle('on',r.top<innerHeight*.4&&r.bottom>innerHeight*.4)})}
-  addEventListener('scroll',sc,{passive:true});sc();
-  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
-  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-b.left+'px');c.style.setProperty('--my',e.clientY-b.top+'px')})});
-  /* gauges */
-  var bars=document.querySelectorAll('.panel .bar span'),vals=document.querySelectorAll('[data-n]');
-  function gauges(){bars.forEach(function(b,i){var v=Math.round(55+Math.random()*42);b.style.width=v+'%';vals[i].textContent=v+'%'})}
-  setTimeout(gauges,900);if(!reduce)setInterval(gauges,2600);
-  /* ticker */
-  var bolt='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>';
-  function fill(id,words,cls){var h='';for(var k=0;k<4;k++)words.forEach(function(w,i){h+='<span class="'+(i%2?cls:'f')+'">'+w+'</span>'+bolt});$(id).innerHTML=h}
-  fill('#r1',['Engine oils','Batteries','Auto parts','Renewable energy'],'o');
-  fill('#r2',['Power every mile','Built for the drive','Coming soon','One road'],'o');
-  var a1=$('#r1').animate([{transform:'translateX(0)'},{transform:'translateX(-50%)'}],{duration:34000,iterations:Infinity});
-  var a2=$('#r2').animate([{transform:'translateX(-50%)'},{transform:'translateX(0)'}],{duration:40000,iterations:Infinity});
-  if(reduce){a1.pause();a2.pause()}
-  var last=scrollY;addEventListener('scroll',function(){var d=Math.min(Math.abs(scrollY-last),80);last=scrollY;if(reduce)return;a1.updatePlaybackRate(1+d/8);a2.updatePlaybackRate(1+d/8)},{passive:true});
-  setInterval(function(){if(reduce)return;[a1,a2].forEach(function(a){a.updatePlaybackRate(1+(a.playbackRate-1)*.85)})},120);
-  /* night road */
-  var c=$('#road'),x=c.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),tr=[],mx=0;
-  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
-  addEventListener('resize',size);size();
-  addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5)*2});
-  function mk(){var left=Math.random()<.5;return{a:(Math.random()*2-1)*1.4,z:Math.random(),s:.004+Math.random()*.008,c:left?'243,210,122':'255,255,255',w:1+Math.random()*2.2}}
-  for(var i=0;i<90;i++)tr.push(mk());
-  function frame(){
-    x.clearRect(0,0,W,H);var hx=W*(.5+mx*.04),hy=H*.46;
-    x.strokeStyle='rgba(243,210,122,.16)';x.lineWidth=1;
-    for(var i=-8;i<=8;i++){x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+i*W*.18,H);x.stroke()}
-    tr.forEach(function(t,i){t.z+=t.s*(reduce?0:1);if(t.z>1){tr[i]=mk();tr[i].z=0;return}
-      var p=t.z*t.z,p0=Math.max(0,(t.z-.1)*(t.z-.1));
-      var x1=hx+t.a*W*.6*p,y1=hy+(H-hy)*p*1.1,x0=hx+t.a*W*.6*p0,y0=hy+(H-hy)*p0*1.1;
-      var g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba('+t.c+',0)');g.addColorStop(1,'rgba('+t.c+','+Math.min(1,p*1.6)+')');
-      x.strokeStyle=g;x.lineWidth=t.w*(.3+p*3);x.lineCap='round';x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()});
-    var gl=x.createRadialGradient(hx,hy,0,hx,hy,W*.35);gl.addColorStop(0,'rgba(90,130,240,.38)');gl.addColorStop(1,'rgba(90,130,240,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
-    if(!reduce)requestAnimationFrame(frame)}
-  frame();
-})();
+document.documentElement.classList.add("js");
+const nav = document.getElementById("nav"), menu = document.getElementById("menu");
+const setMenu = open => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
+menu.onclick = () => setMenu(!nav.classList.contains("open"));
+nav.onclick = () => setMenu(false);
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return;
+  e.target.classList.add("in"); io.unobserve(e.target);
+  const n = e.target.querySelector("[data-n]");
+  if(n && !calm){ let i = 0; const t = setInterval(() => { n.textContent = ++i; if(i >= +n.dataset.n) clearInterval(t); }, 130); }
+}), {threshold:.15});
+document.querySelectorAll("[data-a], .card").forEach(el => io.observe(el));
+
+const bar = document.getElementById("bar"), marq = document.getElementById("marq"),
+  head = document.querySelector("header");
+function scroll(){
+  head.classList.toggle("scrolled", scrollY > 40);
+  bar.style.transform = `scaleX(${scrollY / (document.body.scrollHeight - innerHeight)})`;
+  if(!calm) marq.style.transform = `translateX(${-(scrollY * .35) % (marq.offsetWidth / 4)}px)`;
+}
+
+const who = document.getElementById("who");
+new IntersectionObserver(([e]) => {
+  if(e.intersectionRatio >= .25) who.classList.add("in");
+  else if(!e.isIntersecting) who.classList.remove("in");
+}, {threshold:[0,.25]}).observe(who);
+
+addEventListener("scroll", scroll, {passive:true});
+scroll();
 </script>
 </body>
 </html>
